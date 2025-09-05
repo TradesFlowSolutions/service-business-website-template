@@ -1,0 +1,43 @@
+
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+    provider = "prisma-client-js"
+    binaryTargets = ["native", "linux-musl-arm64-openssl-3.0.x"]
+    output = "/home/ubuntu/happy_homes_painting_website/app/node_modules/.prisma/client"
+}
+
+datasource db {
+    provider = "postgresql"
+    url      = env("DATABASE_URL")
+}
+
+model ContactSubmission {
+  id          String   @id @default(cuid())
+  name        String
+  email       String
+  phone       String?
+  service     String?
+  message     String
+  createdAt   DateTime @default(now())
+  status      String   @default("new") // new, contacted, completed
+  
+  @@map("contact_submissions")
+}
+
+model QuoteRequest {
+  id          String   @id @default(cuid())
+  name        String
+  email       String
+  phone       String
+  address     String?
+  serviceType String
+  projectSize String?
+  timeframe   String?
+  message     String?
+  createdAt   DateTime @default(now())
+  status      String   @default("pending") // pending, reviewed, quoted, completed
+  
+  @@map("quote_requests")
+}
